@@ -1,0 +1,109 @@
+@extends('admin.layouts.app')
+
+@section('title', 'Tambah Divisi Baru')
+@section('page-header')
+@section('page-title', 'Tambah Divisi Baru')
+@section('page-subtitle', 'Buat bidang atau divisi baru dalam struktur organisasi')
+@endsection
+
+@section('content')
+<form action="{{ route('admin.divisions.store') }}" method="POST" enctype="multipart/form-data">
+    @csrf
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {{-- Left Column: Main Content --}}
+        <div class="lg:col-span-2 space-y-6">
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+                <div class="space-y-4">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-slate-300 mb-1.5">Nama Divisi</label>
+                        <input type="text" name="name" id="name" value="{{ old('name') }}" required
+                               class="w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+
+                    <div>
+                        <label for="description" class="block text-sm font-medium text-slate-300 mb-1.5">Deskripsi Singkat</label>
+                        <textarea name="description" id="description" rows="3"
+                                  class="w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500">{{ old('description') }}</textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="vision" class="block text-sm font-medium text-slate-300 mb-1.5">Visi Divisi (Opsional)</label>
+                            <textarea name="vision" id="vision" rows="4"
+                                      class="w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500">{{ old('vision') }}</textarea>
+                        </div>
+                        <div>
+                            <label for="mission" class="block text-sm font-medium text-slate-300 mb-1.5">Misi Divisi (Opsional)</label>
+                            <textarea name="mission" id="mission" rows="4"
+                                      class="w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500">{{ old('mission') }}</textarea>
+                            <p class="text-xs text-slate-500 mt-1">Gunakan enter untuk memisahkan setiap poin misi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Right Column: Sidebar Settings --}}
+        <div class="space-y-6">
+            {{-- Status & Publish --}}
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+                <h3 class="text-sm font-semibold text-white mb-4">Pengaturan</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" name="is_active" id="is_active" value="1" @checked(old('is_active', true))
+                               class="w-5 h-5 rounded border-slate-700 bg-slate-900 text-emerald-500 focus:ring-emerald-500">
+                        <div>
+                            <label for="is_active" class="text-sm font-medium text-slate-300 cursor-pointer block">Divisi Aktif</label>
+                            <span class="text-xs text-slate-500">Tampilkan divisi ini di website publik.</span>
+                        </div>
+                    </div>
+                    <hr class="border-slate-800 my-2">
+                    <button type="submit" class="w-full rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20">
+                        Simpan Divisi
+                    </button>
+                    <a href="{{ route('admin.divisions.index') }}" class="block w-full text-center rounded-xl bg-slate-800 px-4 py-3 text-sm font-semibold text-slate-300 hover:bg-slate-700 transition-colors">
+                        Batal
+                    </a>
+                </div>
+            </div>
+
+            {{-- Cover Image --}}
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+                <h3 class="text-sm font-semibold text-white mb-4">Gambar Cover / Ikon</h3>
+                <div x-data="{ photoName: null, photoPreview: null }" class="space-y-4">
+                    {{-- Photo Preview --}}
+                    <div x-show="photoPreview" class="relative rounded-xl overflow-hidden aspect-video bg-slate-800 border-2 border-slate-700">
+                        <img :src="photoPreview" class="h-full w-full object-cover">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <button type="button" @click="photoPreview = null; $refs.photo.value = ''"
+                                    class="p-2 rounded-full bg-red-500 text-white hover:bg-red-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    {{-- Upload Placeholder --}}
+                    <div x-show="!photoPreview"
+                         @click="$refs.photo.click()"
+                         class="group relative flex flex-col items-center justify-center rounded-xl aspect-video border-2 border-dashed border-slate-700 bg-slate-800/30 cursor-pointer hover:border-emerald-500/50 hover:bg-slate-800/50 transition-all">
+                        <svg class="w-8 h-8 text-slate-500 group-hover:text-emerald-400 mb-2 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                        </svg>
+                        <p class="text-xs font-medium text-slate-400 group-hover:text-slate-300 text-center">Pilih Gambar Cover<br><span class="text-[10px] text-slate-500">Max 2MB (16:9 disarankan)</span></p>
+                    </div>
+
+                    <input type="file" name="cover_image" x-ref="photo" class="hidden" accept="image/*"
+                           @change="
+                                photoName = $event.target.files[0].name;
+                                const reader = new FileReader();
+                                reader.onload = (e) => {
+                                    photoPreview = e.target.result;
+                                };
+                                reader.readAsDataURL($event.target.files[0]);
+                           ">
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+@endsection
