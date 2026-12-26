@@ -12,7 +12,7 @@ class GalleryController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = Gallery::latest();
+        $query = Gallery::with('activity')->latest();
 
         if ($request->filled('activity_id')) {
             $query->where('activity_id', $request->activity_id);

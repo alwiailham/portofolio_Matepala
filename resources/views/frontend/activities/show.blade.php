@@ -62,8 +62,8 @@
                     <h3 class="font-heading text-xl font-bold text-white mb-6 border-t border-slate-800 pt-10">Galeri Foto</h3>
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
                         @foreach($activity->galleries as $photo)
-                            <a href="{{ asset('storage/' . $photo->image_path) }}" target="_blank" class="block rounded-xl overflow-hidden border border-slate-800 aspect-square group">
-                                <img src="{{ asset('storage/' . $photo->image_path) }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <a href="{{ asset('storage/' . $photo->file_path) }}" target="_blank" class="block rounded-xl overflow-hidden border border-slate-800 aspect-square group">
+                                <img src="{{ asset('storage/' . $photo->file_path) }}" alt="{{ $photo->title ?? $activity->title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                             </a>
                         @endforeach
                     </div>

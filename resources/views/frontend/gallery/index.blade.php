@@ -83,18 +83,20 @@
                     {{-- Grid --}}
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-4 auto-rows-max">
                         @forelse($galleries as $gallery)
-                            <div class="relative group cursor-pointer rounded-2xl overflow-hidden aspect-square border border-slate-800"
-                                 @click="openLightbox('{{ asset('storage/' . $gallery->image_path) }}', '{{ addslashes($gallery->caption ?? $gallery->activity->title ?? '') }}')">
-                                <img src="{{ asset('storage/' . $gallery->image_path) }}" 
-                                     alt="Gallery Image" loading="lazy"
+                            <div class="relative group cursor-pointer rounded-2xl overflow-hidden aspect-square border border-slate-800 bg-slate-900"
+                                 @click="openLightbox('{{ asset('storage/' . $gallery->file_path) }}', '{{ addslashes(str_replace(["\r", "\n"], ' ', $gallery->title ?? $gallery->description ?? $gallery->activity?->title ?? '')) }}')">
+                                <img src="{{ asset('storage/' . $gallery->file_path) }}" 
+                                     alt="{{ $gallery->title ?? $gallery->activity?->title ?? 'Gallery Image' }}" loading="lazy"
                                      class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                                 
                                 <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
                                     @if($gallery->activity)
                                         <p class="text-xs text-emerald-400 font-bold mb-1 truncate">{{ $gallery->activity->title }}</p>
                                     @endif
-                                    @if($gallery->caption)
-                                        <p class="text-sm text-white line-clamp-2">{{ $gallery->caption }}</p>
+                                    @if($gallery->title)
+                                        <p class="text-sm text-white line-clamp-2">{{ $gallery->title }}</p>
+                                    @elseif($gallery->description)
+                                        <p class="text-sm text-white line-clamp-2">{{ $gallery->description }}</p>
                                     @endif
                                 </div>
                             </div>
