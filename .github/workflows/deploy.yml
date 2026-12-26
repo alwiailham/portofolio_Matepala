@@ -1,0 +1,17 @@
+name: Deploy
+on:
+  push:
+    branches: [main, master]
+concurrency: deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.KNOWN_HOSTS }}
+        run: |
+          install -m 600 /dev/null key
+          echo "$SSH_KEY" > key
+          echo "$KNOWN_HOSTS" > hosts
+          ssh -i key -o UserKnownHostsFile=hosts ubuntu@129.226.148.166
