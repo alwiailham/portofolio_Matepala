@@ -17,7 +17,7 @@
             STRUKTUR ORGANISASI
         </span>
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white font-heading mb-6 leading-tight">
-            Divisi123 <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-500">MATEPALA</span>
+            Divisi <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-500">MATEPALA</span>
         </h1>
         <p class="text-lg text-slate-300 max-w-2xl mx-auto mb-8">
             Kenali lebih dekat bidang-bidang keahlian yang ada di dalam organisasi kami. Saat ini terdapat <strong class="text-emerald-400">{{ $divisions->count() }} Divisi</strong> aktif.
