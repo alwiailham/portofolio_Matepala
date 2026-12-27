@@ -11,7 +11,7 @@
     <div class="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-slate-950 to-transparent z-10"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 text-center">
-        <h1 class="font-heading text-4xl md:text-6xl font-bold text-white mb-6">Tentang Kami</h1>
+        <h1 class="font-heading text-4xl md:text-6xl font-bold text-white mb-6">Tentang Kami123</h1>
         <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
             Mengenal lebih dekat MATEPALA, visi, misi, dan para penggerak roda organisasi.
         </p>
